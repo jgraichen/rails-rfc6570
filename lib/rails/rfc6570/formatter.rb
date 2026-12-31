@@ -21,7 +21,11 @@ module Rails
 
           if controller.present? && action.present?
             params = ::Rails::RFC6570.params_for(controller, action)
-            parts << "{?#{params.join(',')}}" if params&.any?
+            if params&.any?
+              path_names = parts.grep(Subst, &:name)
+              query = params.reject {|param| path_names.include?(param.to_s) }
+              parts << "{?#{query.join(',')}}" if query.any?
+            end
           end
         end
 
