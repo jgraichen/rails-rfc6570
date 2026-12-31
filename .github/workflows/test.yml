@@ -12,6 +12,7 @@ jobs:
     strategy:
       matrix:
         ruby:
+          - "4.1"
           - "4.0"
           - "3.4"
           - "3.3"
@@ -27,6 +28,14 @@ jobs:
           - rails_8.0
           - rails_8.1
         exclude:
+          - gemfile: rails_8.0
+            ruby: "4.1"
+          - gemfile: rails_7.1
+            ruby: "4.1"
+          - gemfile: rails_7.0
+            ruby: "4.1"
+          - gemfile: rails_6.1
+            ruby: "4.1"
           - gemfile: rails_8.1
             ruby: "3.1"
           - gemfile: rails_8.1
@@ -88,7 +97,7 @@ jobs:
       - uses: actions/checkout@61b9e3751b92087fd0b06925ba6dd6314e06f089 # master
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "4.0.10"
+          ruby-version: "4.1"
           bundler-cache: True
 
       - run: bundle exec rubocop --parallel --color
