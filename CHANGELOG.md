@@ -15,6 +15,8 @@ This project adheres to [Semantic Versioning](http://semver.org/) and [Keep a Ch
 
 ### Fixes
 
+- Omit query parameters already present in the route path.
+
 ### Breaks
 
 ## 3.6.0 - (2025-11-28)

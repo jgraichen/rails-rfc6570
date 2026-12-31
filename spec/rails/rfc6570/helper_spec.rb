@@ -37,6 +37,33 @@ RSpec.describe Rails::RFC6570::Helper do
       expect(helper.rfc6570_route(:test1)).to eq Addressable::Template.new('http://www.example.org/path/{id}')
     end
 
+    context 'when routes share an action with query parameters' do
+      let(:routes) do
+        ActionDispatch::Routing::RouteSet.new.tap do |routes|
+          routes.draw do
+            get '/users/:user_id/permissions', to: 'permissions#index', as: :user_permissions
+            get '/permissions', to: 'permissions#index', as: :permissions
+          end
+        end
+      end
+
+      let(:controller) { stub_const('PermissionsController', Class.new(ApplicationController)) }
+      let(:nested) { helper.rfc6570_route(:user_permissions, path_only: true) }
+
+      it 'omits the query parameter only on the route that uses it in the path' do
+        controller.rfc6570_params index: %i[context user_id]
+
+        expect(nested.pattern).to eq '/users/{user_id}/permissions{?context}'
+        expect(helper.rfc6570_route(:permissions, path_only: true).pattern).to eq '/permissions{?context,user_id}'
+      end
+
+      it 'omits the query expression when all parameters are present in the path' do
+        controller.rfc6570_params index: %w[user_id]
+
+        expect(nested.pattern).to eq '/users/{user_id}/permissions'
+      end
+    end
+
     it 'raise KeyError with unknown named route' do
       expect { helper.rfc6570_route(:not_found) }.to raise_error KeyError
     end
