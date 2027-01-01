@@ -9,16 +9,24 @@ This project adheres to [Semantic Versioning](http://semver.org/) and [Keep a Ch
 
 ### New
 
-- Support for Ruby 4.0
-- Support for Ruby 4.1 (Rails 7.2 and 8.1)
-
 ### Changes
 
 ### Fixes
 
-- Omit query parameters already present in the route path.
-
 ### Breaks
+
+## 3.6.1 - (2027-01-01)
+
+---
+
+### New
+
+- Support for Ruby 4.0
+- Support for Ruby 4.1 (Rails 7.2 and 8.1)
+
+### Fixes
+
+- Omit query parameters already present in the route path, e.g. `/users/{user_id}/permissions{?context}` instead of `/users/{user_id}/permissions{?context,user_id}`.
 
 ## 3.6.0 - (2025-11-28)
 
