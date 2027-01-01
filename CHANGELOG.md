@@ -13,6 +13,8 @@ This project adheres to [Semantic Versioning](http://semver.org/) and [Keep a Ch
 
 ### Fixes
 
+- Exclude files of bundled dependencies from the released gem.
+
 ### Breaks
 
 ## 3.6.1 - (2027-01-01)
